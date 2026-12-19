@@ -2,57 +2,153 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Draw Timer">
+<meta name="theme-color" content="#0f1215">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAACVBMVEXu8fP/sAAPEhX9tvf0AAAD8klEQVR42u1ZO27bQBAdDWRgwSpFDsBS0Cl8iERwyaPsUVgKSoocwacQVPIAKVwJBBysU4hczuftSo6dTiokinzandn5vRmtDvSOF9MdfUff0f8fvUY3zx0R78GDFYji3eVjG2+RZALT8Rb0EVwV0Wex4tM1dOpKXxD6pDeqo5PRrKuiT1aLGjq5Q+sq6NGd2VhBdw6td1PoBFxjKKJPyMOKXjV7CO8vfuici4EgzX5+s6KwF6Tp8wZWFIm+bMn9/KiXty16EmSTbzROFLaGaMRSe2sgtifbSzGjsQIbsbVtWyM4G7E3Ct0YwVmLzcYJey04a7GDsXvQgrMWu4WhFbHHsouGHvt3QoJMdwaXB0cpyC67His1WSl5QaQdER27RZ0E5WaZoqak1UK5Yxb7rBw4yENhqWSrQjktrjAgSaL2/pN174we83VnskMrDoXFkQSbJbIzpFL+PlVSbEbHWcloFWFx10Zx8onKR3FyRtbuMGC5B6olRl4WCU7sxcIjriRT7jsc0FYzelBm2EaigzJaghliWCKoz3vFUpWKS5ZoyOvBGcU2OHuZgyKqaTI4g1eTsTUIW4vzmsFliV5sMoC1B5UlgrMmm3wqw5YdhlVC92xnvjUWuE+ElyBrJvPz2VdjkSmFwrVAD4YwvP34ZUhEwmu3REQ/6fUZPWQk0hsRvbhiZX8+a/SbiF6F5nXW+5zfrjA8ngS5iHKlDJVfuvaKs/0j3vUzBkZ/yQdTysjYfOHT+4Zn9XHvpd6PflQfn7f2WOX6yKu+XLh2zatG2xeuwRb/GA0i36+yPMMtZ/JYOECNngvMVyJ6sOXI88G59cgHY2osw/7mGz08ov5nLVNXDsPVdxuajNcea22byvYMeFVbzfY3VJJwtUoFxO2V/ZI7XN+DjEpJBpKwQC39Zyd+1YK1FW0AbB/sNCJCYdlMsq1wZ8sRZkonQWJjSZJMZS+Ld2RI7IJuFTk5xrlHDqSq/xq6zXHnyIp8nNknYKaj9VtQpIvVVLLPgK3VYrYOeteIO4EBdgKp0Am4VrcpRVr2VcurlN+yY4q96U0lo/QZuTFCoYzMvv8XvX+LOsZR6bZZvDxWJjl7OZDAkxxhCD4Q0bYHJlvDkDxgtm/4YGFe1X50FhZB7zTpHQvcfkSCMFg7FCd+AaC5OE1si5Mc0LviPq11h5BsAWZLFf3MNEA02xb97NKAn5zlsWrqapOzOSSnWV968sHJ4Pr8NL/ZfKSmiUfEUw6l3LUB4KaY6RBZacuA3vOX8oS1NK+iD87CsJ5NlYXBiV/5GDa1pX2t6Etf4BH7mWnVIFtwVTHf7Bjgvwz0z8f7/ie5d0d39B392ei/K9sjfNYNpbAAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAACVBMVEXu8fP/sAAPEhX9tvf0AAAD8klEQVR42u1ZO27bQBAdDWRgwSpFDsBS0Cl8iERwyaPsUVgKSoocwacQVPIAKVwJBBysU4hczuftSo6dTiokinzandn5vRmtDvSOF9MdfUff0f8fvUY3zx0R78GDFYji3eVjG2+RZALT8Rb0EVwV0Wex4tM1dOpKXxD6pDeqo5PRrKuiT1aLGjq5Q+sq6NGd2VhBdw6td1PoBFxjKKJPyMOKXjV7CO8vfuici4EgzX5+s6KwF6Tp8wZWFIm+bMn9/KiXty16EmSTbzROFLaGaMRSe2sgtifbSzGjsQIbsbVtWyM4G7E3Ct0YwVmLzcYJey04a7GDsXvQgrMWu4WhFbHHsouGHvt3QoJMdwaXB0cpyC67His1WSl5QaQdER27RZ0E5WaZoqak1UK5Yxb7rBw4yENhqWSrQjktrjAgSaL2/pN174we83VnskMrDoXFkQSbJbIzpFL+PlVSbEbHWcloFWFx10Zx8onKR3FyRtbuMGC5B6olRl4WCU7sxcIjriRT7jsc0FYzelBm2EaigzJaghliWCKoz3vFUpWKS5ZoyOvBGcU2OHuZgyKqaTI4g1eTsTUIW4vzmsFliV5sMoC1B5UlgrMmm3wqw5YdhlVC92xnvjUWuE+ElyBrJvPz2VdjkSmFwrVAD4YwvP34ZUhEwmu3REQ/6fUZPWQk0hsRvbhiZX8+a/SbiF6F5nXW+5zfrjA8ngS5iHKlDJVfuvaKs/0j3vUzBkZ/yQdTysjYfOHT+4Zn9XHvpd6PflQfn7f2WOX6yKu+XLh2zatG2xeuwRb/GA0i36+yPMMtZ/JYOECNngvMVyJ6sOXI88G59cgHY2osw/7mGz08ov5nLVNXDsPVdxuajNcea22byvYMeFVbzfY3VJJwtUoFxO2V/ZI7XN+DjEpJBpKwQC39Zyd+1YK1FW0AbB/sNCJCYdlMsq1wZ8sRZkonQWJjSZJMZS+Ld2RI7IJuFTk5xrlHDqSq/xq6zXHnyIp8nNknYKaj9VtQpIvVVLLPgK3VYrYOeteIO4EBdgKp0Am4VrcpRVr2VcurlN+yY4q96U0lo/QZuTFCoYzMvv8XvX+LOsZR6bZZvDxWJjl7OZDAkxxhCD4Q0bYHJlvDkDxgtm/4YGFe1X50FhZB7zTpHQvcfkSCMFg7FCd+AaC5OE1si5Mc0LviPq11h5BsAWZLFf3MNEA02xb97NKAn5zlsWrqapOzOSSnWV968sHJ4Pr8NL/ZfKSmiUfEUw6l3LUB4KaY6RBZacuA3vOX8oS1NK+iD87CsJ5NlYXBiV/5GDa1pX2t6Etf4BH7mWnVIFtwVTHf7Bjgvwz0z8f7/ie5d0d39B392ei/K9sjfNYNpbAAAAAASUVORK5CYII=">
 <title>Draw Timer</title>
 <style>
-:root{color-scheme:dark;--bg:#14171a;--panel:#20252a;--fg:#eef1f3;--dim:#9aa5ae;--go:#ffb000;--ok:#4cd07d;--bad:#ff5d52}
+:root{color-scheme:dark;--bg:#0f1215;--panel:#1a1f25;--panel2:#252c34;--line:#2c343d;--fg:#eef1f3;--dim:#8e99a4;--go:#ffb000;--ok:#4cd07d;--bad:#ff5d52;--blue:#4ea1ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 14px)}
-main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--fg);font:16px/1.35 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation}
 [hidden]{display:none!important}
-#view{position:relative;background:#000;border-radius:10px;overflow:hidden;height:46vh}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:10px}
+#modeName{font:inherit;font-size:20px;font-weight:800;background:none;border:0;color:var(--fg);padding:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+#modeName span{color:var(--dim);font-size:15px}
+#pill{display:flex;align-items:center;gap:7px;background:var(--panel);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+#pill i{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+#pill.ok i{background:var(--ok)} #pill.warn i{background:var(--go)} #pill.hot i{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column}
+.list{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 14px 20px}
+#view{flex:1;min-height:130px;margin:0 12px;border-radius:18px;background:#000;position:relative;overflow:hidden}
 #view video,#view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#status{text-align:center;font-weight:600;min-height:1.4em}
-#big{text-align:center;font-size:64px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-#sub{text-align:center;font-size:26px;font-weight:700}
-button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:16px;background:var(--panel);color:var(--fg);width:100%}
-button.main{background:var(--go);color:#1a1200;font-size:22px}
+#splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:var(--dim)}
+#splash b{color:var(--fg);font-size:20px}
+#flash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:900;color:var(--go);text-shadow:0 2px 12px #000;pointer-events:none}
+#panel{flex:none;height:clamp(180px,35vh,330px);padding:10px 14px 0;display:flex;flex-direction:column;gap:6px}
+#msg{font-size:18px;font-weight:700;min-height:1.35em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#note{font-size:13px;color:var(--dim);min-height:1.2em;margin-top:-4px}
+#row{flex:1;min-height:0;display:flex;gap:14px}
+#boardWrap{flex:1;min-width:0;position:relative}
+#board{position:absolute;inset:0;width:100%;height:100%}
+#readout{width:46%;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+#big{font-size:48px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sub{font-size:21px;font-weight:700}
+#info{font-size:13px;color:var(--dim);margin-top:6px}
+#actions{flex:none;display:flex;gap:10px;padding:12px 14px}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:0 14px;height:54px;background:var(--panel2);color:var(--fg)}
+button:active{filter:brightness(1.3)}
+#mainBtn{flex:2;background:var(--go);color:#1a1200;font-size:20px}
+#mainBtn.stop{background:var(--bad);color:#fff}
+#altBtn{flex:1}
 button:disabled{opacity:.4}
-.row{display:flex;gap:10px}
-#face{width:100%;max-width:320px;margin:0 auto;display:block}
-details{background:var(--panel);border-radius:10px;padding:10px 14px}
-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
-input[type=number]{width:80px;font:inherit;padding:6px;background:var(--bg);color:var(--fg);border:1px solid var(--dim);border-radius:6px}
-input[type=range]{flex:1}
-p.note{color:var(--dim);font-size:14px;margin:0;text-align:center}
+nav{flex:none;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:56px;background:none;border-radius:0;color:var(--dim);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}
+nav button.on{color:var(--go)}
+nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:28px;margin:6px 0 4px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:20px 4px 8px}
+.card{display:flex;gap:14px;align-items:center;width:100%;height:auto;text-align:left;background:var(--panel);border-radius:16px;padding:14px;margin-bottom:10px;font-weight:400}
+.card.on{outline:2px solid var(--go)}
+.card .em{font-size:32px;width:44px;text-align:center;flex:none}
+.card b{display:block;font-size:17px}
+.card small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+.card .tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--go)}
+.group{background:var(--panel);border-radius:16px;overflow:hidden}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line);min-height:52px}
+.item:last-child{border-bottom:0}
+.item .v{color:var(--dim);font-variant-numeric:tabular-nums}
+.item.col{flex-direction:column;align-items:stretch;gap:8px}
+.item .top{display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--go)}
+.switch{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:99px;background:#3a424c;position:relative;flex:none;margin:0;transition:background .2s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:left .2s}
+.switch:checked{background:var(--ok)} .switch:checked::after{left:22px}
+.seg{display:flex;background:#0f1215;border-radius:10px;padding:2px}
+.seg button{flex:1;height:34px;border-radius:8px;background:none;font-size:14px;color:var(--dim)}
+.seg button.on{background:var(--panel2);color:var(--fg)}
+.foot{color:var(--dim);font-size:13px;text-align:center;margin:18px 0 0}
+.safety{background:#2b2210;color:#ffd27a;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:8px 0}
+.danger{width:100%;background:var(--panel);color:var(--bad)}
 </style>
 </head>
 <body>
-<main>
-  <p class="note">Gun unloaded, live ammo in another room, laser cartridge only.</p>
-  <div id="view"><video id="video" playsinline muted autoplay></video><canvas id="overlay"></canvas></div>
-  <div id="status">Tap Turn on camera</div>
-  <div id="big" hidden></div>
-  <div id="sub" hidden></div>
-  <button class="main" id="camBtn">Turn on camera</button>
-  <button class="main" id="startBtn" hidden disabled>Start</button>
-  <div class="row" id="extra" hidden>
-    <button id="testBtn">Test laser</button>
-    <button id="stopBtn">Stop</button>
-  </div>
-  <label id="zoomRow" hidden>Zoom <input type="range" id="zoom" step="0.1"></label>
-  <canvas id="face" width="640" height="640" hidden></canvas>
-  <p class="note" id="history"></p>
-  <p class="note">Version 2</p>
-  <details>
-    <summary>Settings</summary>
-    <label>Shortest wait (seconds) <input type="number" id="minWait" value="10" min="1" max="120"></label>
-    <label>Longest wait (seconds) <input type="number" id="maxWait" value="30" min="1" max="120"></label>
-    <label>Laser sensitivity <input type="range" id="sens" min="1" max="10" value="5"></label>
-    <label>Say result out loud <input type="checkbox" id="speak"></label>
-  </details>
-</main>
+<div id="app">
+  <header>
+    <button id="modeName">Draw Timer <span>▾</span></button>
+    <div id="pill"><i></i><span id="pillText">Camera off</span></div>
+  </header>
+
+  <section id="play" class="screen">
+    <div id="view">
+      <video id="video" playsinline muted autoplay></video><canvas id="overlay"></canvas>
+      <div id="splash"><b>Camera is off</b><span id="splashSheet"></span><div class="safety">Gun unloaded · live ammo in another room · laser cartridge only</div></div>
+      <div id="flash" hidden></div>
+    </div>
+    <div id="panel">
+      <div id="msg"></div>
+      <div id="note"></div>
+      <div id="row">
+        <div id="boardWrap"><canvas id="board"></canvas></div>
+        <div id="readout"><div id="big"></div><div id="sub"></div><div id="info"></div></div>
+      </div>
+    </div>
+    <div id="actions">
+      <button id="mainBtn">Turn on camera</button>
+      <button id="altBtn" disabled>Test laser</button>
+    </div>
+  </section>
+
+  <section id="modes" class="screen list" hidden>
+    <h2>Modes</h2>
+    <div class="safety">Gun unloaded · live ammo in another room · laser cartridge only</div>
+    <div id="modeList"></div>
+    <p class="foot">Print sheets at 100% size (“Actual size”). Tape them flat on the wall.</p>
+  </section>
+
+  <section id="stats" class="screen list" hidden>
+    <h2>Stats</h2>
+    <div id="statList"></div>
+    <h3>&nbsp;</h3>
+    <button class="danger" id="resetStats">Reset all stats</button>
+  </section>
+
+  <section id="settings" class="screen list" hidden>
+    <h2>Settings</h2>
+    <h3>Timer</h3>
+    <div class="group">
+      <div class="item col"><div class="top"><span>Shortest wait</span><span class="v" id="minWaitV"></span></div><input type="range" id="minWait" min="1" max="60"></div>
+      <div class="item col"><div class="top"><span>Longest wait</span><span class="v" id="maxWaitV"></span></div><input type="range" id="maxWait" min="1" max="90"></div>
+      <div class="item"><span>Beep before each game shot</span><input type="checkbox" class="switch" id="beepTurns"></div>
+      <div class="item"><span>Say result out loud</span><input type="checkbox" class="switch" id="speak"></div>
+    </div>
+    <h3>Laser</h3>
+    <div class="group">
+      <div class="item col"><div class="top"><span>Sensitivity</span><span class="v" id="sensV"></span></div><input type="range" id="sens" min="1" max="10"></div>
+      <div class="item"><span>Draw game on camera view</span><input type="checkbox" class="switch" id="overlayOn"></div>
+    </div>
+    <h3>Games</h3>
+    <div class="group">
+      <div class="item col"><span>Computer skill</span><div class="seg" data-key="ai"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div></div>
+      <div class="item col"><span>Speed Run targets</span><div class="seg" data-key="speedCount"><button data-v="5">5</button><button data-v="10">10</button><button data-v="20">20</button></div></div>
+    </div>
+    <div class="safety" style="margin-top:20px">Gun unloaded · live ammo in another room · laser cartridge only</div>
+    <p class="foot">Version 3</p>
+  </section>
+
+  <nav>
+    <button data-tab="play" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>Play</button>
+    <button data-tab="modes"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Modes</button>
+    <button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
+    <button data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+  </nav>
+</div>
 <script>
 "use strict";
 /* ---- target geometry, in pixels of the straight-on reference photo ---- */
@@ -197,25 +293,48 @@ function ringScore(p){
   for(const [r,v] of RINGS) if(d<=r) return v;
   return 0;
 }
+
+/* ---- printed game sheets (US Letter), reference units = 5 per mm ---- */
+const MM=5, SHEET_W=215.9, SHEET_H=279.4, MK=36, MK_EDGE=14;
+const SHEET_REF=(()=>{
+  const a=MK_EDGE, b=SHEET_W-MK_EDGE-MK, c=SHEET_H-MK_EDGE-MK, pos={1:[a,a],2:[b,a],3:[b,c],4:[a,c]}, out={};
+  for(const id in pos){const [x,y]=pos[id]; out[id]=[[x,y],[x+MK,y],[x+MK,y+MK],[x,y+MK]].map(p=>[p[0]*MM,p[1]*MM]);}
+  return out;
+})();
+const SHEETS={
+  strike:{name:"Strikeman target",ref:REF,paper:PAPER},
+  grid:{name:"Grid sheet",ref:SHEET_REF,paper:[0,0,SHEET_W*MM,SHEET_H*MM],grid:{x:25.45*MM,y:57.2*MM,cell:55*MM,n:3}},
+  ship:{name:"Battleship sheet",ref:SHEET_REF,paper:[0,0,SHEET_W*MM,SHEET_H*MM],grid:{x:37.95*MM,y:62*MM,cell:25*MM,n:6}}
+};
+function cellOf(grid,p){
+  const fx=(p[0]-grid.x)/grid.cell, fy=(p[1]-grid.y)/grid.cell, t=.15;
+  if(fx<-t||fy<-t||fx>grid.n+t||fy>grid.n+t) return -1;
+  const c=Math.min(grid.n-1,Math.max(0,Math.floor(fx))), r=Math.min(grid.n-1,Math.max(0,Math.floor(fy)));
+  return r*grid.n+c;
+}
 </script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const video=$("video"), overlay=$("overlay"), octx=overlay.getContext("2d");
+const board=$("board"), bctx=board.getContext("2d");
 const work=document.createElement("canvas"), wctx=work.getContext("2d",{willReadFrequently:true});
-let audio=null, lock=null;           /* lock = {toRef, roi} */
-let state="aim", base=null, beepAt=0, goTimer=0, endTimer=0, lastAim=0, coolUntil=0;
-let shots=[];
+const now=()=>performance.now(), rand=n=>Math.floor(Math.random()*n), pick=a=>a[rand(a.length)];
+const AMBER="#ffb000", GREEN="#4cd07d", RED="#ff5d52", BLUE="#4ea1ff", DIM="#8e99a4";
 
-function status(t){$("status").textContent=t;}
-function show(big,sub,color){
-  $("big").hidden=!big; $("sub").hidden=!sub;
-  $("big").textContent=big||""; $("sub").textContent=sub||"";
-  $("sub").style.color=color||"";
-}
+/* ---- saved settings and stats ---- */
+const DEF={minWait:10,maxWait:30,sens:5,speak:false,beepTurns:false,overlayOn:true,ai:"normal",speedCount:"5",mode:"draw"};
+const SET=Object.assign({},DEF);
+try{Object.assign(SET,JSON.parse(localStorage.getItem("dt3set")||"{}"));}catch(e){}
+function saveSet(){try{localStorage.setItem("dt3set",JSON.stringify(SET));}catch(e){}}
+const ST={draw:[],call:[],ttt:{w:0,l:0,d:0},ship:{w:0,l:0},speed:{},simon:0};
+try{Object.assign(ST,JSON.parse(localStorage.getItem("dt3stats")||"{}"));}catch(e){}
+function saveStats(){try{localStorage.setItem("dt3stats",JSON.stringify(ST));}catch(e){}}
 
 /* ---- sound ---- */
+let audio=null;
 function tone(freq,at,dur,type,vol){
+  if(!audio) return;
   const o=audio.createOscillator(), g=audio.createGain();
   o.type=type; o.frequency.value=freq;
   g.gain.setValueAtTime(vol,at); g.gain.exponentialRampToValueAtTime(.001,at+dur);
@@ -228,97 +347,125 @@ function beep(at){
     o.connect(g).connect(audio.destination); o.start(at); o.stop(at+.6);
   }
 }
-function ding(){const t=audio.currentTime; tone(1568,t,1.2,"sine",.6); tone(2349,t+.12,1.3,"sine",.5);}
-function bang(){
-  const t=audio.currentTime, len=audio.sampleRate*.45|0, buf=audio.createBuffer(1,len,audio.sampleRate), d=buf.getChannelData(0);
+function noise(dur,type,freq,vol,at){
+  const len=audio.sampleRate*dur|0, b=audio.createBuffer(1,len,audio.sampleRate), d=b.getChannelData(0);
   for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,4);
   const s=audio.createBufferSource(), f=audio.createBiquadFilter(), g=audio.createGain();
-  f.type="lowpass"; f.frequency.value=1800; g.gain.value=1; s.buffer=buf; s.connect(f).connect(g).connect(audio.destination); s.start(t);
-  tone(90,t,.25,"sine",.8);
+  f.type=type; f.frequency.value=freq; g.gain.value=vol; s.buffer=b; s.connect(f).connect(g).connect(audio.destination); s.start(at);
 }
-function buzz(){const t=audio.currentTime; tone(140,t,.6,"sawtooth",.4);}
+function ding(){if(!audio)return; const t=audio.currentTime; tone(1568,t,1.2,"sine",.6); tone(2349,t+.12,1.3,"sine",.5);}
+function bang(){if(!audio)return; const t=audio.currentTime; noise(.45,"lowpass",1800,1,t); tone(90,t,.25,"sine",.8);}
+function buzz(){if(!audio)return; tone(140,audio.currentTime,.6,"sawtooth",.4);}
+function splash(){if(!audio)return; const t=audio.currentTime; noise(.6,"highpass",1200,.7,t); tone(300,t,.15,"sine",.3);}
+function whistle(){
+  if(!audio)return; const t=audio.currentTime, o=audio.createOscillator(), g=audio.createGain();
+  o.type="sine"; o.frequency.setValueAtTime(1500,t); o.frequency.exponentialRampToValueAtTime(450,t+.8);
+  g.gain.setValueAtTime(.25,t); g.gain.linearRampToValueAtTime(0,t+.8); o.connect(g).connect(audio.destination); o.start(t); o.stop(t+.8);
+}
+function fanfare(){if(!audio)return; const t=audio.currentTime; [523,659,784,1047].forEach((f,i)=>tone(f,t+i*.13,i===3?.9:.3,"triangle",.6));}
+function sad(){if(!audio)return; const t=audio.currentTime; [392,370,349,294].forEach((f,i)=>tone(f,t+i*.3,i===3?.9:.35,"triangle",.5));}
+const SCALE=[262,294,330,392,440,523,587,659,784];
+function note(i){if(!audio)return; tone(SCALE[i],audio.currentTime,.45,"triangle",.7);}
 function say(text){
-  if(!$("speak").checked||!window.speechSynthesis) return;
+  if(!SET.speak||!window.speechSynthesis) return;
   setTimeout(()=>{speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text));},900);
 }
 
-/* ---- camera ---- */
-async function openCamera(){
-    const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}});
-    video.srcObject=stream; await video.play();
-    const track=stream.getVideoTracks()[0];
-    const caps=track.getCapabilities?track.getCapabilities():{};
-    if(caps.zoom){
-      const z=$("zoom"); z.min=caps.zoom.min; z.max=Math.min(caps.zoom.max,8); z.value=track.getSettings().zoom||1;
-      z.oninput=()=>{finish(); show("",""); track.applyConstraints({advanced:[{zoom:+z.value}]}); lock=null; $("startBtn").disabled=true;};
-      $("zoomRow").hidden=false;
-    }
+/* ---- screen helpers ---- */
+const ui={
+  msg(t,c){$("msg").textContent=t||""; $("msg").style.color=c||"";},
+  note(t){$("note").textContent=t||"";},
+  big(t,c){$("big").textContent=t||""; $("big").style.color=c||"";},
+  sub(t,c){$("sub").textContent=t||""; $("sub").style.color=c||"";},
+  info(t){$("info").textContent=t||"";},
+  clear(){this.big(""); this.sub(""); this.info("");}
+};
+let flashTimer=0;
+function flash(t,ms){
+  clearTimeout(flashTimer); $("flash").textContent=t; $("flash").hidden=!t;
+  if(t) flashTimer=setTimeout(()=>$("flash").hidden=true,ms||1200);
 }
-let lastFrame=0, restarting=false;
-setInterval(async()=>{
-  if(!video.srcObject||restarting||document.visibilityState!=="visible") return;
-  if(video.paused) video.play().catch(()=>{});
-  if(performance.now()-lastFrame<2000) return;
-  restarting=true;
-  const busy=state!=="aim";
-  finish(); lock=null; $("startBtn").disabled=true;
-  if(busy) show("","Camera stalled","var(--bad)");
-  status("Restarting camera");
-  try{ video.srcObject.getTracks().forEach(t=>t.stop()); await openCamera(); }
-  catch(e){ status("Camera stopped. Reload the page."); }
-  lastFrame=performance.now(); restarting=false;
-},500);
-$("camBtn").onclick=async()=>{
+function sheetNote(){ui.note("Sheet: "+SHEETS[mode.sheet].name);}
+
+/* ---- camera ---- */
+let lock=null, quads=[], seenN=0, lastFrame=0, restarting=false;
+async function openCamera(){
+  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}});
+  video.srcObject=stream; await video.play();
+  const track=stream.getVideoTracks()[0];
+  const caps=track.getCapabilities?track.getCapabilities():{};
+  if(caps.zoom&&!$("zoomItem")){
+    const div=document.createElement("div"); div.className="group"; div.style.marginTop="20px";
+    div.innerHTML='<div class="item col" id="zoomItem"><div class="top"><span>Camera zoom</span><span class="v" id="zoomV"></span></div><input type="range" id="zoom" step="0.1"></div>';
+    $("settings").insertBefore(div,$("settings").querySelector(".safety"));
+  }
+  if(caps.zoom){
+    const z=$("zoom"); z.min=caps.zoom.min; z.max=Math.min(caps.zoom.max,8); z.value=track.getSettings().zoom||1; $("zoomV").textContent=(+z.value).toFixed(1)+"×";
+    z.oninput=()=>{$("zoomV").textContent=(+z.value).toFixed(1)+"×"; track.applyConstraints({advanced:[{zoom:+z.value}]}); lost("Zoom changed");};
+  }
+}
+async function startCamera(){
   try{
     if(navigator.audioSession) navigator.audioSession.type="playback";
     audio=audio||new (window.AudioContext||window.webkitAudioContext)();
     audio.resume();
     await openCamera();
     try{ if(navigator.wakeLock) await navigator.wakeLock.request("screen"); }catch(e){}
-    lastFrame=performance.now();
-    $("camBtn").hidden=true; $("startBtn").hidden=false; $("extra").hidden=false;
-    status("Point the camera at the target");
-    next();
+    lastFrame=now(); $("splash").hidden=true; state="aim";
+    mode.enter(); refresh(); next();
   }catch(e){
-    status(location.protocol==="https:"?"Camera blocked. Allow camera access for this site, then try again.":"The camera only works when this page is opened from an https:// link.");
+    ui.msg(location.protocol==="https:"?"Camera blocked. Allow camera access, then try again.":"Camera needs an https:// link.","var(--bad)");
   }
-};
+}
+/* watchdog: restart the camera if frames stop */
+setInterval(async()=>{
+  if(!video.srcObject||restarting||document.visibilityState!=="visible") return;
+  if(video.paused) video.play().catch(()=>{});
+  if(now()-lastFrame<2000) return;
+  restarting=true; lost("Camera stalled"); pillSet("warn","Restarting camera");
+  try{ video.srcObject.getTracks().forEach(t=>t.stop()); await openCamera(); }
+  catch(e){ ui.msg("Camera stopped. Reload the page.","var(--bad)"); }
+  lastFrame=now(); restarting=false;
+},500);
 document.addEventListener("visibilitychange",async()=>{
-  if(document.visibilityState==="visible"&&video.srcObject&&navigator.wakeLock) try{await navigator.wakeLock.request("screen");}catch(e){}
+  if(document.visibilityState==="visible"&&video.srcObject){
+    if(audio) audio.resume();
+    if(navigator.wakeLock) try{await navigator.wakeLock.request("screen");}catch(e){}
+  }
 });
 let seen=-1;
 function next(){
   if(video.requestVideoFrameCallback) video.requestVideoFrameCallback(frame);
   else requestAnimationFrame(t=>frame(t));
 }
-function frame(now,meta){
-  if(meta) lastFrame=performance.now();
-  else if(video.currentTime!==seen){seen=video.currentTime; lastFrame=performance.now();}
-  try{ if(video.videoWidth) process(meta&&meta.captureTime||now); } finally{ next(); }
+function frame(t,meta){
+  if(meta) lastFrame=now();
+  else if(video.currentTime!==seen){seen=video.currentTime; lastFrame=now();}
+  try{ if(video.videoWidth) process(meta&&meta.captureTime||t); } finally{ next(); }
 }
 
 function calibrate(){
   const vw=video.videoWidth, vh=video.videoHeight, k=Math.min(1,1280/Math.max(vw,vh));
   const w=work.width=Math.round(vw*k), h=work.height=Math.round(vh*k);
   wctx.drawImage(video,0,0,w,h);
-  const found=findMarkers(wctx.getImageData(0,0,w,h).data,w,h), ids=Object.keys(found);
-  if(overlay.width!==vw||overlay.height!==vh){overlay.width=vw;overlay.height=vh;}
-  octx.clearRect(0,0,vw,vh); octx.strokeStyle="#4cd07d"; octx.lineWidth=Math.max(3,vw/250);
-  const src=[],dst=[];
+  const found=findMarkers(wctx.getImageData(0,0,w,h).data,w,h), ids=Object.keys(found), ref=SHEETS[mode.sheet].ref;
+  const src=[],dst=[]; quads=[];
   for(const id of ids){
-    const q=found[id].map(p=>[p[0]/k,p[1]/k]);
-    octx.beginPath(); q.forEach((p,i)=>i?octx.lineTo(...p):octx.moveTo(...p)); octx.closePath(); octx.stroke();
-    q.forEach((p,i)=>{src.push(p); dst.push(REF[id][i]);});
+    const q=found[id].map(p=>[p[0]/k,p[1]/k]); quads.push(q);
+    q.forEach((p,i)=>{src.push(p); dst.push(ref[id][i]);});
   }
-  if(ids.length<3){lock=null; return ids.length;}
+  seenN=ids.length;
+  if(ids.length<3){lock=null; return;}
   const toRef=homography(src,dst), toImg=homography(dst,src);
-  const c=[[PAPER[0],PAPER[1]],[PAPER[2],PAPER[1]],[PAPER[2],PAPER[3]],[PAPER[0],PAPER[3]]].map(p=>toImg(...p));
+  if(!toRef||!toImg){lock=null; return;}
+  const P=SHEETS[mode.sheet].paper;
+  const c=[[P[0],P[1]],[P[2],P[1]],[P[2],P[3]],[P[0],P[3]]].map(p=>toImg(...p));
   const xs=c.map(p=>p[0]), ys=c.map(p=>p[1]);
   const x=Math.max(0,Math.min(...xs)), y=Math.max(0,Math.min(...ys));
-  lock={toRef, roi:[x,y,Math.min(vw,Math.max(...xs))-x,Math.min(vh,Math.max(...ys))-y]};
-  return ids.length;
+  const rw=Math.min(vw,Math.max(...xs))-x, rh=Math.min(vh,Math.max(...ys))-y;
+  if(rw<20||rh<20){lock=null; return;}
+  lock={toRef,toImg,n:ids.length,roi:[x,y,rw,rh]};
 }
-
 function grab(){
   const [x,y,rw,rh]=lock.roi, k=Math.min(1,640/Math.max(rw,rh));
   const w=work.width=Math.round(rw*k), h=work.height=Math.round(rh*k);
@@ -326,93 +473,604 @@ function grab(){
   return {d:wctx.getImageData(0,0,w,h).data,w,h,toFull:(px,py)=>[x+px*rw/w,y+py*rh/h]};
 }
 
+/* ---- shot engine ----
+   states: off, aim (calibrating), busy (calibrating, game thinking), wait (untimed shot),
+           standby (before beep), live (after beep, timed), test */
+let state="off", want=null, base=null, beepAt=0, goTimer=0, endTimer=0, lastCal=0, coolUntil=0, lastDot=null, testSave=null;
+function ask(o){
+  clearTimeout(goTimer); clearTimeout(endTimer);
+  o=o||{};
+  if(state==="test"){testSave=o; return;}
+  if(o.keepLive&&lock&&state!=="off"){state="live"; armTimeout(); pill(); return;}
+  want=o; base=null; if(state!=="off") state="aim"; lastCal=0; pill();
+}
+function idle(){
+  clearTimeout(goTimer); clearTimeout(endTimer);
+  want=null; base=null; if(state!=="off") state="aim"; pill();
+}
+function hold(){clearTimeout(goTimer); clearTimeout(endTimer); want=null; if(state!=="off") state="busy"; pill();}
+function arm(){
+  const o=want; want=null; base=null;
+  if(!o.timed){state="wait"; pill(); return;}
+  state="standby"; pill();
+  let a=Math.max(1,+SET.minWait||10), b=Math.max(1,+SET.maxWait||30); if(b<a) [a,b]=[b,a];
+  goTimer=setTimeout(()=>{
+    if(audio) audio.resume();
+    const at=audio.currentTime+.05; beep(at);
+    beepAt=now()+50+(audio.outputLatency||0)*1000;
+    state="live"; pill(); armTimeout();
+    if(mode.go) mode.go(); refresh();
+  },(a+Math.random()*(b-a))*1000);
+}
+function armTimeout(){
+  clearTimeout(endTimer);
+  endTimer=setTimeout(()=>{idle(); if(mode.timeout) mode.timeout(); refresh();},15000);
+}
+/* lock lost: zoom change or camera restart */
+function lost(why){
+  lock=null; quads=[];
+  if(state==="wait"){want={timed:false}; state="aim";}
+  else if(state==="standby"||state==="live"){idle(); if(mode.cancel) mode.cancel(why); refresh();}
+  else if(state==="test"){state="aim";}
+  pill();
+}
 function process(frameTime){
-  if(state==="aim"){
-    if(performance.now()-lastAim<400) return;
-    lastAim=performance.now();
-    const n=calibrate();
-    $("startBtn").disabled=!lock;
-    status(lock?"Target locked ("+n+" of 4)":"Looking for the target ("+n+" of 4 squares)");
+  if(state==="off") return;
+  if(state==="aim"||state==="busy"){
+    if(now()-lastCal<400) return;
+    lastCal=now(); calibrate();
+    if(state==="aim"&&want&&lock) arm();
+    pill(); drawOverlay();
     return;
   }
+  if(!lock){state="aim"; return;}
   const f=grab(), n=f.w*f.h;
   if(!base||base.length!==n*3){
     base=new Float32Array(n*3);
     for(let i=0;i<n;i++) for(let c=0;c<3;c++) base[3*i+c]=f.d[4*i+c];
     return;
   }
-  const thresh=150-12*$("sens").value;     /* 5 gives 90 */
-  const hit=performance.now()>coolUntil?findLaser(f.d,base,f.w,f.h,thresh):null;
+  const thresh=150-12*SET.sens;
+  const hit=now()>coolUntil?findLaser(f.d,base,f.w,f.h,thresh):null;
   if(hit) onShot(f.toFull(hit.x,hit.y),frameTime);
   else for(let i=0;i<n;i++) for(let c=0;c<3;c++) base[3*i+c]+=(f.d[4*i+c]-base[3*i+c])*.08;
 }
-
 function onShot(full,frameTime){
-  const p=lock.toRef(...full), pts=ringScore(p), name=pts===10?"Bullseye":pts?pts+" ring":"Miss";
+  const p=lock.toRef(...full);
   if(state==="test"){
-    coolUntil=performance.now()+800;
-    drawFace(p); show("",name); pts===10?ding():bang();
-    return;
+    coolUntil=now()+800; lastDot=p;
+    const t=mode.testText(p); ui.msg("Test hit: "+t, GREEN); /^(Bullseye|Square|[A-F]\d)/.test(t)?ding():bang();
+    paint(); return;
   }
   if(state==="standby"){
-    finish(); buzz(); show("","False start","var(--bad)"); status("You fired before the beep"); say("False start");
-    return;
+    idle(); buzz(); flash("");
+    if(mode.falseStart) mode.falseStart(); refresh(); return;
   }
-  if(state!=="live") return;
-  const t=Math.max(0,(frameTime-beepAt)/1000);
-  if(t<.1) return;
-  finish();
-  pts===10?ding():bang();
-  drawFace(p);
-  show(t.toFixed(2)+" s",name,pts===10?"var(--ok)":pts?"":"var(--bad)");
-  status("Draw time");
-  say((pts===10?"Bullseye":pts?"Ring "+pts:"Miss")+", "+t.toFixed(2)+" seconds");
-  shots.unshift(t.toFixed(2)+" s ("+(pts||"miss")+")"); shots=shots.slice(0,6);
-  $("history").textContent="Recent: "+shots.join("  ·  ");
-  try{localStorage.setItem("shots",JSON.stringify(shots));}catch(e){}
+  let t=null;
+  if(state==="live"){t=(frameTime-beepAt)/1000; if(t<.1) return; t=Math.max(0,t);}
+  clearTimeout(endTimer); coolUntil=now()+700; state="busy"; lastDot=p; flash("");
+  mode.shot(p,t); refresh();
+}
+function toggleTest(){
+  if(state==="test"){
+    state="aim"; lastDot=null; ui.msg("");
+    if(mode.resume) mode.resume(); else if(testSave) ask(testSave); else mode.enter();
+    testSave=null; refresh(); return;
+  }
+  if(!lock){ui.msg("Aim at the "+SHEETS[mode.sheet].name+" first",RED); return;}
+  testSave=null;
+  if(state==="wait") testSave={timed:false};
+  else if(want) testSave=want;
+  else if(state==="standby"||state==="live"){idle(); if(!mode.resume&&mode.cancel) mode.cancel("Stopped for test");}
+  clearTimeout(goTimer); clearTimeout(endTimer); want=null;
+  state="test"; base=null; lastDot=null;
+  ui.msg("Test: fire at the sheet");
+  refresh();
 }
 
-function finish(){
-  clearTimeout(goTimer); clearTimeout(endTimer);
-  state="aim"; base=null; $("startBtn").textContent="Start";
+/* ---- pill in the header ---- */
+function pillSet(cls,txt){$("pill").className=cls; $("pillText").textContent=txt;}
+function pill(){
+  if(!video.srcObject) return pillSet("","Camera off");
+  if(state==="test") return pillSet("hot","Test: fire away");
+  if(state==="wait"||state==="live") return pillSet("hot","Watching for shot");
+  if(state==="standby") return pillSet("hot","Wait for the beep");
+  if(lock) return pillSet("ok","Locked "+lock.n+"/4");
+  pillSet("warn","Looking "+seenN+"/4");
 }
 
-$("startBtn").onclick=()=>{
+/* ---- drawing on the camera view ---- */
+function drawOverlay(){
+  const vw=video.videoWidth, vh=video.videoHeight; if(!vw) return;
+  if(overlay.width!==vw||overlay.height!==vh){overlay.width=vw; overlay.height=vh;}
+  const c=octx, lw=Math.max(3,vw/250);
+  c.clearRect(0,0,vw,vh);
+  c.strokeStyle=lock?GREEN:AMBER; c.lineWidth=lw;
+  for(const q of quads){c.beginPath(); q.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.closePath(); c.stroke();}
   if(!lock) return;
-  audio.resume(); finish();
-  let a=Math.max(1,+$("minWait").value||10), b=Math.max(1,+$("maxWait").value||30); if(b<a) [a,b]=[b,a];
-  state="standby"; $("face").hidden=true; show("","Get ready","var(--go)"); status("Wait for the beep");
-  $("startBtn").disabled=true;
-  goTimer=setTimeout(()=>{
-    audio.resume();
-    const at=audio.currentTime+.05;
-    beep(at);
-    beepAt=performance.now()+50+(audio.outputLatency||0)*1000;
-    state="live"; show("","GO","var(--go)"); status("");
-    endTimer=setTimeout(()=>{finish(); show("","No shot seen","var(--bad)"); status("Try Test laser or raise the sensitivity");},15000);
-  },(a+Math.random()*(b-a))*1000);
-};
-$("testBtn").onclick=()=>{
-  if(!lock){status("Lock onto the target first"); return;}
-  finish(); state="test"; show("",""); status("Test mode: fire at the target. Tap Stop when done.");
-  $("startBtn").disabled=true;
-};
-$("stopBtn").onclick=()=>{finish(); show("",""); $("face").hidden=true; status("Stopped");};
+  if(SET.overlayOn&&mode.overlay) mode.overlay(c,lock.toImg,lw);
+  if(lastDot){const q=lock.toImg(...lastDot); c.beginPath(); c.arc(q[0],q[1],lw*4,0,7); c.strokeStyle="#fff"; c.lineWidth=lw; c.stroke(); c.strokeStyle=RED; c.lineWidth=lw*.6; c.stroke();}
+}
+function ovPath(c,toImg,pts){c.beginPath(); pts.forEach((p,i)=>{const q=toImg(p[0],p[1]); i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);}); c.closePath();}
+function cellPts(g,i){const r=i/g.n|0, k=i%g.n, x=g.x+k*g.cell, y=g.y+r*g.cell; return [[x,y],[x+g.cell,y],[x+g.cell,y+g.cell],[x,y+g.cell]];}
+function ovGrid(c,toImg,g,lw){
+  c.strokeStyle="rgba(76,208,125,.55)"; c.lineWidth=lw*.6;
+  for(let i=0;i<=g.n;i++){
+    ovPath(c,toImg,[[g.x+i*g.cell,g.y],[g.x+i*g.cell,g.y+g.n*g.cell]]); c.stroke();
+    ovPath(c,toImg,[[g.x,g.y+i*g.cell],[g.x+g.n*g.cell,g.y+i*g.cell]]); c.stroke();
+  }
+}
+function ovFill(c,toImg,g,i,color){ovPath(c,toImg,cellPts(g,i)); c.fillStyle=color; c.fill();}
+function ovMark(c,toImg,g,i,kind,color,lw){
+  const r=i/g.n|0, k=i%g.n, cx=g.x+(k+.5)*g.cell, cy=g.y+(r+.5)*g.cell, s=g.cell*.3;
+  c.strokeStyle=color; c.lineWidth=lw*1.6; c.lineCap="round";
+  if(kind==="X"){ovPath(c,toImg,[[cx-s,cy-s],[cx+s,cy+s]]); c.stroke(); ovPath(c,toImg,[[cx+s,cy-s],[cx-s,cy+s]]); c.stroke();}
+  else{ c.beginPath(); for(let a=0;a<=24;a++){const q=toImg(cx+s*Math.cos(a/24*6.2832),cy+s*Math.sin(a/24*6.2832)); a?c.lineTo(...q):c.moveTo(...q);} c.stroke(); }
+}
 
-function drawFace(p){
-  const c=$("face"), x=c.getContext("2d"), k=640/1120;
-  c.hidden=false; x.fillStyle="#d8d6d2"; x.fillRect(0,0,640,640);
-  x.textAlign="center"; x.textBaseline="middle"; x.font="bold 24px sans-serif";
+/* ---- drawing on the panel board ---- */
+function paintBoard(){
+  const r=$("boardWrap").getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  if(!r.width||!r.height) return;
+  const W=Math.round(r.width*dpr), H=Math.round(r.height*dpr);
+  if(board.width!==W||board.height!==H){board.width=W; board.height=H;}
+  bctx.setTransform(dpr,0,0,dpr,0,0); bctx.clearRect(0,0,r.width,r.height);
+  mode.draw(bctx,r.width,r.height);
+}
+function paint(){paintBoard(); drawOverlay();}
+function fit(w,h,n,x0){const s=Math.floor(Math.min(w-(x0||0),h)/n); return {x:(x0||0)+Math.floor((w-(x0||0)-s*n)/2),y:Math.floor((h-s*n)/2),s,n};}
+function rr(c,x,y,w,h,r){c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();}
+function drawGridBoard(c,G,fill,labels){
+  for(let i=0;i<G.n*G.n;i++){
+    const x=G.x+(i%G.n)*G.s, y=G.y+(i/G.n|0)*G.s;
+    rr(c,x+1.5,y+1.5,G.s-3,G.s-3,Math.min(8,G.s/6)); c.fillStyle=fill(i)||"#252c34"; c.fill();
+    if(labels){c.fillStyle="rgba(255,255,255,.35)"; c.font="600 "+Math.max(9,G.s*.2|0)+"px -apple-system,system-ui"; c.textAlign="left"; c.textBaseline="top"; c.fillText(labels(i),x+G.s*.1,y+G.s*.08);}
+  }
+}
+function drawXO(c,G,i,kind,color,lwK){
+  const cx=G.x+(i%G.n+.5)*G.s, cy=G.y+((i/G.n|0)+.5)*G.s, s=G.s*.27;
+  c.strokeStyle=color; c.lineWidth=Math.max(2,G.s*(lwK||.1)); c.lineCap="round"; c.beginPath();
+  if(kind==="X"){c.moveTo(cx-s,cy-s); c.lineTo(cx+s,cy+s); c.moveTo(cx+s,cy-s); c.lineTo(cx-s,cy+s);}
+  else if(kind==="O") c.arc(cx,cy,s,0,7);
+  else {c.fillStyle=color; c.arc(cx,cy,G.s*.14,0,7); c.fill(); return;}
+  c.stroke();
+}
+function boardDot(c,G,g,p){
+  if(!p) return;
+  const x=G.x+(p[0]-g.x)/g.cell*G.s, y=G.y+(p[1]-g.y)/g.cell*G.s;
+  const cx=Math.max(G.x-6,Math.min(G.x+G.n*G.s+6,x)), cy=Math.max(G.y-6,Math.min(G.y+G.n*G.s+6,y));
+  c.beginPath(); c.arc(cx,cy,Math.max(5,G.s*.09),0,7); c.fillStyle="#e5231b"; c.fill(); c.strokeStyle="#fff"; c.lineWidth=2; c.stroke();
+}
+function drawFace(c,w,h,p){
+  const S=Math.min(w,h), cx=w/2, cy=h/2, k=S/2/560;
+  c.textAlign="center"; c.textBaseline="middle"; c.font="bold "+Math.max(9,S/22|0)+"px -apple-system,system-ui";
   for(let i=RINGS.length-1;i>=0;i--){
     const [r,v]=RINGS[i];
-    x.beginPath(); x.arc(320,320,r*k,0,7); x.fillStyle=v===10?"#77736d":"#d8d6d2"; x.fill();
-    x.strokeStyle="#55524d"; x.lineWidth=2; x.stroke();
+    c.beginPath(); c.arc(cx,cy,r*k,0,7); c.fillStyle=v===10?"#77736d":"#d8d6d2"; c.fill(); c.strokeStyle="#55524d"; c.lineWidth=1.5; c.stroke();
   }
-  RINGS.forEach(([r,v],i)=>{x.fillStyle=v===10?"#fff":"#55524d"; x.fillText(v,v===10?320:320-(r+RINGS[i-1][0])/2*k,320);});
-  const dx=Math.max(12,Math.min(628,320+(p[0]-CENTER[0])*k)), dy=Math.max(12,Math.min(628,320+(p[1]-CENTER[1])*k));
-  x.beginPath(); x.arc(dx,dy,11,0,7); x.fillStyle="#e5231b"; x.fill(); x.strokeStyle="#fff"; x.lineWidth=3; x.stroke();
+  const fs=Math.max(9,S/22|0); RINGS.forEach(([r,v],i)=>{if(i>0&&(r-RINGS[i-1][0])*k>fs*1.1){c.fillStyle="#55524d"; c.fillText(v,cx-(r+RINGS[i-1][0])/2*k,cy);}});
+  if(p){
+    const dx=Math.max(cx-S/2+6,Math.min(cx+S/2-6,cx+(p[0]-CENTER[0])*k)), dy=Math.max(6,Math.min(h-6,cy+(p[1]-CENTER[1])*k));
+    c.beginPath(); c.arc(dx,dy,Math.max(5,S/28),0,7); c.fillStyle="#e5231b"; c.fill(); c.strokeStyle="#fff"; c.lineWidth=2; c.stroke();
+  }
 }
-try{shots=JSON.parse(localStorage.getItem("shots"))||[]; if(shots.length) $("history").textContent="Recent: "+shots.join("  ·  ");}catch(e){}
+const sq=i=>"Square "+(i+1);
+const shipName=i=>"ABCDEF"[i%6]+((i/6|0)+1);
+function gridTest(p){const c=cellOf(SHEETS[mode.sheet].grid,p); return c<0?"off the grid":mode.sheet==="ship"?shipName(c):sq(c);}
+function fmt(t){return t.toFixed(2)+" s";}
+
+/* ================= MODES ================= */
+
+/* --- Draw Timer (Strikeman target) --- */
+const Draw={id:"draw",name:"Draw Timer",em:"🎯",sheet:"strike",
+  desc:"Random wait, loud beep, draw and fire. Times you and scores the ring.",
+  running:false,
+  enter(){this.running=false; ui.msg("Press Start, then wait for the beep"); sheetNote(); ui.clear(); this.stats();},
+  label(){return this.running?"Stop":"Start";},
+  main(){
+    if(this.running){this.running=false; idle(); flash(""); ui.msg("Stopped"); return;}
+    this.running=true; lastDot=null; ui.clear(); this.stats(); ui.msg("Get ready… wait for the beep",AMBER); ask({timed:true});
+  },
+  go(){ui.msg("GO!",AMBER); flash("GO");},
+  shot(p,t){
+    this.running=false; idle();
+    const pts=ringScore(p), name=pts===10?"Bullseye":pts?pts+" ring":"Miss", col=pts===10?GREEN:pts?"":RED;
+    pts===10?ding():bang();
+    ui.msg("Draw time"); ui.big(fmt(t),col); ui.sub(name,col);
+    ST.draw.unshift({t:+t.toFixed(3),pts}); ST.draw=ST.draw.slice(0,200); saveStats(); this.stats();
+    say((pts===10?"Bullseye":pts?"Ring "+pts:"Miss")+", "+t.toFixed(2)+" seconds");
+  },
+  stats(){const d=ST.draw.filter(s=>s.pts>0); ui.info(d.length?"Best "+fmt(Math.min(...d.map(s=>s.t)))+" · last 5: "+ST.draw.slice(0,5).map(s=>s.t.toFixed(2)).join(", "):"");},
+  timeout(){this.running=false; ui.msg("No shot seen. Try Test laser.",RED);},
+  falseStart(){this.running=false; ui.msg("False start! You fired early.",RED); ui.big(""); ui.sub("False start",RED); say("False start");},
+  cancel(why){this.running=false; ui.msg(why,RED);},
+  testText(p){const pts=ringScore(p); return pts===10?"Bullseye":pts?pts+" ring":"Miss";},
+  draw(c,w,h){drawFace(c,w,h,lastDot);}
+};
+
+/* --- Call Shot (grid sheet) --- */
+const Call={id:"call",name:"Call Shot",em:"⚡",sheet:"grid",
+  desc:"On the beep a square lights up. Draw and hit that square as fast as you can.",
+  running:false,target:-1,hit:-1,
+  enter(){this.running=false; this.target=-1; this.hit=-1; ui.msg("Press Start, then wait for the beep"); sheetNote(); ui.clear(); this.stats();},
+  label(){return this.running?"Stop":"Start";},
+  main(){
+    if(this.running){this.running=false; idle(); flash(""); ui.msg("Stopped"); return;}
+    this.running=true; this.target=-1; this.hit=-1; lastDot=null; ui.clear(); this.stats();
+    ui.msg("Get ready… wait for the beep",AMBER); ask({timed:true});
+  },
+  go(){this.target=rand(9); ui.msg("Shoot square "+(this.target+1)+"!",AMBER); flash(String(this.target+1),2000); paint();},
+  shot(p,t){
+    this.running=false; idle();
+    const c=cellOf(SHEETS.grid.grid,p), ok=c===this.target; this.hit=c;
+    ok?ding():buzz();
+    ui.msg(ok?"Hit!":c<0?"Missed the grid":"Wrong square ("+(c+1)+")",ok?GREEN:RED);
+    ui.big(fmt(t),ok?GREEN:DIM); ui.sub(ok?sq(c):"Miss",ok?GREEN:RED);
+    ST.call.unshift({t:+t.toFixed(3),ok}); ST.call=ST.call.slice(0,200); saveStats(); this.stats();
+    say((ok?"Hit, ":"Miss, ")+t.toFixed(2)+" seconds");
+  },
+  stats(){const d=ST.call.filter(s=>s.ok), n=Math.min(20,ST.call.length);
+    ui.info(ST.call.length?"Best "+(d.length?fmt(Math.min(...d.map(s=>s.t))):"–")+" · hit rate "+Math.round(100*ST.call.slice(0,n).filter(s=>s.ok).length/n)+"%":"");},
+  timeout(){this.running=false; ui.msg("No shot seen. Try Test laser.",RED);},
+  falseStart(){this.running=false; ui.msg("False start! You fired early.",RED); ui.sub("False start",RED);},
+  cancel(why){this.running=false; this.target=-1; ui.msg(why,RED);},
+  testText:gridTest,
+  draw(c,w,h){
+    const G=fit(w,h,3);
+    drawGridBoard(c,G,i=>i===this.target?AMBER:i===this.hit?"#3a2020":null,i=>i+1);
+    if(this.target>=0){c.fillStyle="#1a1200"; c.font="800 "+(G.s*.5|0)+"px -apple-system,system-ui"; c.textAlign="center"; c.textBaseline="middle";
+      c.fillText(this.target+1,G.x+(this.target%3+.5)*G.s,G.y+((this.target/3|0)+.5)*G.s);}
+    boardDot(c,G,SHEETS.grid.grid,lastDot);
+  },
+  overlay(c,toImg,lw){const g=SHEETS.grid.grid; ovGrid(c,toImg,g,lw); if(this.target>=0) ovFill(c,toImg,g,this.target,"rgba(255,176,0,.45)");}
+};
+
+/* --- Tic Tac Toe (grid sheet) --- */
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function tttWinner(b){
+  for(const l of LINES) if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[0]]===b[l[2]]) return {who:b[l[0]],line:l};
+  return b.every(x=>x)?{who:"draw"}:null;
+}
+function minimax(b,turn){
+  const w=tttWinner(b); if(w) return {s:w.who==="O"?10:w.who==="X"?-10:0};
+  let best=null, moves=[];
+  for(let i=0;i<9;i++) if(!b[i]){
+    b[i]=turn; const s=minimax(b,turn==="O"?"X":"O").s*.9; b[i]="";
+    if(best===null||(turn==="O"?s>best:s<best)){best=s; moves=[i];} else if(s===best) moves.push(i);
+  }
+  return {s:best,moves};
+}
+const TTT={id:"ttt",name:"Tic Tac Toe",em:"⭕",sheet:"grid",
+  desc:"You are X. Shoot a square to claim it, then the computer plays O.",
+  b:null,over:null,turn:"X",starter:"O",timer:0,lastT:null,
+  enter(){if(!this.b) this.newGame(); else this.resume();},
+  label(){return "New game";},
+  main(){this.newGame();},
+  stop(){clearTimeout(this.timer);},
+  newGame(){
+    clearTimeout(this.timer); this.b=Array(9).fill(""); this.over=null; lastDot=null; this.lastT=null;
+    this.starter=this.starter==="X"?"O":"X"; this.turn=this.starter; ui.clear(); sheetNote(); this.stats();
+    if(this.turn==="O"){ui.msg("Computer goes first…"); hold(); this.timer=setTimeout(()=>this.aiMove(),900);}
+    else this.yourTurn();
+    paint();
+  },
+  resume(){sheetNote(); this.stats(); if(this.over) this.showOver(); else if(this.turn==="X") this.yourTurn(); else {hold(); this.timer=setTimeout(()=>this.aiMove(),600);}},
+  yourTurn(){this.turn="X"; ui.msg(SET.beepTurns?"Your turn: wait for the beep":"Your turn: shoot a square",SET.beepTurns?AMBER:""); ask({timed:SET.beepTurns});},
+  go(){ui.msg("GO! Shoot a square",AMBER); flash("GO");},
+  shot(p,t){
+    const c=cellOf(SHEETS.grid.grid,p);
+    if(t!=null){this.lastT=t; ui.info("Shot time "+fmt(t));}
+    if(c<0){buzz(); ui.msg("Missed the grid. Try again.",RED); return this.retry();}
+    if(this.b[c]){buzz(); ui.msg("Square "+(c+1)+" is taken. Try again.",RED); return this.retry();}
+    this.b[c]="X"; bang(); paint();
+    if(this.check()) return;
+    this.turn="O"; ui.msg("Computer is thinking…"); hold();
+    this.timer=setTimeout(()=>this.aiMove(),900);
+  },
+  retry(){paint(); this.timer=setTimeout(()=>{ if(!this.over) this.yourTurn(); },1300); hold();},
+  aiMove(){
+    const free=this.b.map((v,i)=>v?-1:i).filter(i=>i>=0), smart={easy:.3,normal:.75,hard:1}[SET.ai]||.75;
+    const m=Math.random()<smart?pick(minimax(this.b,"O").moves):pick(free);
+    this.b[m]="O"; note(5); lastDot=null; paint();
+    if(this.check()) return;
+    this.yourTurn(); refresh();
+  },
+  check(){
+    const w=tttWinner(this.b); if(!w) return false;
+    this.over=w; idle();
+    if(w.who==="X"){ST.ttt.w++; fanfare();} else if(w.who==="O"){ST.ttt.l++; sad();} else ST.ttt.d++;
+    saveStats(); this.showOver(); paint(); refresh(); return true;
+  },
+  showOver(){const w=this.over; ui.msg(w.who==="X"?"You win! 🎉":w.who==="O"?"Computer wins":"It's a draw",w.who==="X"?GREEN:w.who==="O"?RED:""); this.stats(); ui.sub(w.who==="X"?"Win":w.who==="O"?"Loss":"Draw"); },
+  stats(){ui.big(ST.ttt.w+"–"+ST.ttt.l); ui.info("Wins–losses · "+ST.ttt.d+" draws"+(this.lastT!=null?" · last shot "+fmt(this.lastT):""));},
+  timeout(){ui.msg("No shot seen. Go again.",RED); this.retry();},
+  falseStart(){ui.msg("False start! Wait for the beep.",RED); this.retry();},
+  cancel(why){ui.msg(why,RED); this.retry();},
+  testText:gridTest,
+  draw(c,w,h){
+    const G=fit(w,h,3), win=this.over&&this.over.line;
+    drawGridBoard(c,G,i=>win&&win.includes(i)?(this.over.who==="X"?"#3b3216":"#16283b"):null,i=>i+1);
+    if(this.b) this.b.forEach((v,i)=>v&&drawXO(c,G,i,v,v==="X"?AMBER:BLUE));
+    boardDot(c,G,SHEETS.grid.grid,lastDot);
+  },
+  overlay(c,toImg,lw){const g=SHEETS.grid.grid; ovGrid(c,toImg,g,lw); if(this.b) this.b.forEach((v,i)=>v&&ovMark(c,toImg,g,i,v,v==="X"?AMBER:BLUE,lw));}
+};
+
+/* --- Battleship (battleship sheet) --- */
+const FLEET=[["Cruiser",3],["Submarine",3],["Destroyer",2],["Patrol boat",2]];
+function makeFleet(){
+  const cells=Array(36).fill(-1), ships=[];
+  for(const [name,len] of FLEET){
+    for(;;){
+      const hz=Math.random()<.5, r=rand(hz?6:7-len), k=rand(hz?7-len:6), pos=[];
+      for(let j=0;j<len;j++) pos.push((r+(hz?0:j))*6+k+(hz?j:0));
+      if(pos.every(p=>cells[p]<0)){pos.forEach(p=>cells[p]=ships.length); ships.push({name,pos,hits:0}); break;}
+    }
+  }
+  return {cells,ships,shots:Array(36).fill(0)};   /* shots: 0 none, 1 miss, 2 hit */
+}
+function fireAt(f,i){
+  if(f.shots[i]) return null;
+  const s=f.cells[i];
+  if(s<0){f.shots[i]=1; return {hit:false};}
+  f.shots[i]=2; const ship=f.ships[s]; ship.hits++;
+  return {hit:true,sunk:ship.hits===ship.pos.length?ship:null};
+}
+const fleetDead=f=>f.ships.every(s=>s.hits===s.pos.length);
+const shipsLeft=f=>f.ships.filter(s=>s.hits<s.pos.length).length;
+function aiTarget(f,level){
+  const open=i=>i>=0&&i<36&&!f.shots[i];
+  const sunkCell=i=>{const s=f.cells[i]; return s>=0&&f.ships[s].hits===f.ships[s].pos.length;};
+  if(level!=="easy"){
+    const hits=[]; for(let i=0;i<36;i++) if(f.shots[i]===2&&!sunkCell(i)) hits.push(i);
+    if(hits.length){
+      const c=[];
+      if(hits.length>=2){
+        const rows=new Set(hits.map(i=>i/6|0)), cols=new Set(hits.map(i=>i%6));
+        if(rows.size===1){const r=[...rows][0], ks=hits.map(i=>i%6), lo=Math.min(...ks)-1, hi=Math.max(...ks)+1; if(lo>=0&&open(r*6+lo)) c.push(r*6+lo); if(hi<6&&open(r*6+hi)) c.push(r*6+hi);}
+        if(cols.size===1){const k=[...cols][0], rs=hits.map(i=>i/6|0), lo=Math.min(...rs)-1, hi=Math.max(...rs)+1; if(lo>=0&&open(lo*6+k)) c.push(lo*6+k); if(hi<6&&open(hi*6+k)) c.push(hi*6+k);}
+      }
+      if(!c.length) for(const h of hits){const r=h/6|0, k=h%6; if(r>0&&open(h-6)) c.push(h-6); if(r<5&&open(h+6)) c.push(h+6); if(k>0&&open(h-1)) c.push(h-1); if(k<5&&open(h+1)) c.push(h+1);}
+      if(c.length) return pick(c);
+    }
+  }
+  let opts=[]; for(let i=0;i<36;i++) if(!f.shots[i]) opts.push(i);
+  if(level==="hard"){const par=opts.filter(i=>((i/6|0)+i%6)%2===0); if(par.length) opts=par;}
+  return pick(opts);
+}
+const Ship={id:"ship",name:"Battleship",em:"🚢",sheet:"ship",noReadout:true,
+  desc:"The paper is enemy water. Shoot a square to fire. Sink their 4 ships before they sink yours.",
+  enemy:null,mine:null,over:null,timer:0,aiLast:-1,
+  enter(){if(!this.enemy) this.newGame(); else this.resume();},
+  label(){return "New game";},
+  main(){this.newGame();},
+  stop(){clearTimeout(this.timer);},
+  newGame(){clearTimeout(this.timer); this.enemy=makeFleet(); this.mine=makeFleet(); this.over=null; this.aiLast=-1; lastDot=null; this.yourTurn(); paint();},
+  resume(){if(this.over) this.showOver(); else this.yourTurn();},
+  score(){ui.note("Enemy ships left "+shipsLeft(this.enemy)+" · your ships left "+shipsLeft(this.mine));},
+  yourTurn(){this.score(); ui.msg(SET.beepTurns?"Your turn: wait for the beep":"Your turn: fire at the sheet",SET.beepTurns?AMBER:""); ask({timed:SET.beepTurns});},
+  go(){ui.msg("GO! Fire!",AMBER); flash("GO");},
+  shot(p,t){
+    const c=cellOf(SHEETS.ship.grid,p), ts=t!=null?" ("+fmt(t)+")":"";
+    if(c<0){buzz(); ui.msg("Missed the grid. Fire again."+ts,RED); return this.retry();}
+    const r=fireAt(this.enemy,c);
+    if(!r){buzz(); ui.msg(shipName(c)+" already fired. Pick another."+ts,RED); return this.retry();}
+    if(r.hit){bang(); flash(r.sunk?"SUNK!":"HIT!",1000); ui.msg((r.sunk?"You sank their "+r.sunk.name+"!":shipName(c)+": Hit!")+ts,GREEN);}
+    else {splash(); ui.msg(shipName(c)+": Miss"+ts);}
+    this.score(); paint();
+    if(fleetDead(this.enemy)) return this.end(true);
+    hold(); this.timer=setTimeout(()=>this.enemyTurn(),1800);
+  },
+  enemyTurn(){
+    ui.msg("Enemy is firing…"); whistle();
+    this.timer=setTimeout(()=>{
+      const i=aiTarget(this.mine,SET.ai), r=fireAt(this.mine,i); this.aiLast=i;
+      if(r.hit){bang(); ui.msg("Enemy hit your "+(r.sunk?r.sunk.name+". It sank!":"ship at "+shipName(i)),RED);}
+      else {splash(); ui.msg("Enemy missed at "+shipName(i));}
+      this.score(); lastDot=null; paint();
+      if(fleetDead(this.mine)) return this.end(false);
+      this.timer=setTimeout(()=>{this.yourTurn(); refresh();},1700);
+    },900);
+  },
+  retry(){paint(); hold(); this.timer=setTimeout(()=>{if(!this.over) this.yourTurn(); refresh();},1500);},
+  end(win){this.over={win}; idle(); if(win){ST.ship.w++; fanfare();} else {ST.ship.l++; sad();} saveStats(); this.showOver(); paint(); refresh();},
+  showOver(){this.score(); ui.msg(this.over.win?"You sank the whole fleet! 🎉":"Your fleet is sunk. Try again!",this.over.win?GREEN:RED);},
+  timeout(){ui.msg("No shot seen. Fire again.",RED); this.retry();},
+  falseStart(){ui.msg("False start! Wait for the beep.",RED); this.retry();},
+  cancel(why){ui.msg(why,RED); this.retry();},
+  testText:gridTest,
+  draw(c,w,h){
+    if(!this.enemy) return;
+    const lab=14, big=Math.floor(Math.min(h-lab-4,(w-lab-16)*.62)/6), sm=Math.floor(Math.min(big*.75,(w-lab-16-big*6)/6));
+    const E={x:lab,y:lab+2,s:big,n:6}, M={x:w-sm*6,y:lab+2,s:sm,n:6};
+    c.fillStyle=DIM; c.font="600 11px -apple-system,system-ui"; c.textAlign="center"; c.textBaseline="middle";
+    for(let i=0;i<6;i++){c.fillText("ABCDEF"[i],E.x+(i+.5)*big,E.y-8); c.fillText(i+1,E.x-8,E.y+(i+.5)*big);}
+    c.textAlign="left"; c.fillText("YOUR FLEET",M.x,M.y-8);
+    const ef=this.enemy, sunk=(f,i)=>f.cells[i]>=0&&f.ships[f.cells[i]].hits===f.ships[f.cells[i]].pos.length;
+    drawGridBoard(c,E,i=>ef.shots[i]===2?(sunk(ef,i)?"#6b1d1a":"#3a2020"):ef.shots[i]===1?"#1c2a38":(this.over&&!this.over.win&&ef.cells[i]>=0?"#3d454f":null));
+    E.n=6; for(let i=0;i<36;i++){if(ef.shots[i]===2) drawXO(c,E,i,"X",RED,.12); else if(ef.shots[i]===1) drawXO(c,E,i,"dot","#cfd6dd");}
+    const mf=this.mine;
+    drawGridBoard(c,M,i=>mf.cells[i]>=0?(mf.shots[i]===2?"#7a2420":"#56606b"):mf.shots[i]===1?"#1c2a38":null);
+    for(let i=0;i<36;i++){if(mf.shots[i]===2) drawXO(c,M,i,"X","#fff",.14); else if(mf.shots[i]===1) drawXO(c,M,i,"dot","#cfd6dd");}
+    if(this.aiLast>=0){c.strokeStyle=AMBER; c.lineWidth=2; rr(c,M.x+(this.aiLast%6)*sm+1,M.y+(this.aiLast/6|0)*sm+1,sm-2,sm-2,3); c.stroke();}
+    boardDot(c,E,SHEETS.ship.grid,lastDot);
+  },
+  overlay(c,toImg,lw){
+    const g=SHEETS.ship.grid; ovGrid(c,toImg,g,lw); if(!this.enemy) return;
+    for(let i=0;i<36;i++){if(this.enemy.shots[i]===2) ovFill(c,toImg,g,i,"rgba(255,93,82,.5)"); else if(this.enemy.shots[i]===1) ovFill(c,toImg,g,i,"rgba(78,161,255,.3)");}
+  }
+};
+
+/* --- Speed Run (grid sheet) --- */
+const Speed={id:"speed",name:"Speed Run",em:"⏱️",sheet:"grid",
+  desc:"After the beep, hit each lit square in a row. Wrong square adds 2 seconds.",
+  running:false,target:-1,count:0,pen:0,clock:0,
+  enter(){this.running=false; this.target=-1; ui.msg("Press Start, then wait for the beep"); sheetNote(); ui.clear(); this.stats();},
+  label(){return this.running?"Stop":"Start";},
+  stop(){clearInterval(this.clock);},
+  main(){
+    if(this.running){this.end(); ui.msg("Stopped"); return;}
+    this.running=true; this.target=-1; this.count=0; this.pen=0; lastDot=null; ui.clear(); this.stats();
+    ui.msg("Get ready… wait for the beep",AMBER); ask({timed:true});
+  },
+  total(){return +SET.speedCount||5;},
+  go(){
+    this.next(); flash("GO");
+    clearInterval(this.clock); this.clock=setInterval(()=>{if(state==="live"||state==="busy") ui.big(fmt((now()-beepAt)/1000+this.pen*2));},60);
+  },
+  next(){let t; do t=rand(9); while(t===this.target); this.target=t; ui.msg("Hit square "+(t+1)+" · "+this.count+"/"+this.total(),AMBER); paint();},
+  shot(p,t){
+    const c=cellOf(SHEETS.grid.grid,p);
+    if(c===this.target){this.count++; note(c);
+      if(this.count>=this.total()){
+        const tot=t+this.pen*2; this.end(); ding();
+        ui.msg("Done! "+this.total()+" targets",GREEN); ui.big(fmt(tot),GREEN); ui.sub(this.pen?this.pen+" penalt"+(this.pen>1?"ies":"y"):"Clean run",this.pen?RED:GREEN);
+        const k=this.total(), prev=ST.speed[k]; if(!prev||tot<prev){ST.speed[k]=+tot.toFixed(3); saveStats(); ui.sub("New best!",GREEN);} this.stats(); return;
+      }
+      this.next();
+    } else {buzz(); this.pen++; ui.sub("+2 s penalty",RED); paint();}
+    ask({keepLive:true});
+  },
+  end(){this.running=false; this.target=-1; clearInterval(this.clock); idle(); paint();},
+  stats(){const b=ST.speed[this.total()]; ui.info(b?"Best for "+this.total()+": "+fmt(b):"Targets: "+this.total()+" (change in Settings)");},
+  timeout(){this.end(); ui.msg("No shot for 15 s. Run stopped.",RED);},
+  falseStart(){this.end(); ui.msg("False start! You fired early.",RED);},
+  cancel(why){this.end(); ui.msg(why,RED);},
+  testText:gridTest,
+  draw(c,w,h){const G=fit(w,h,3); drawGridBoard(c,G,i=>i===this.target?AMBER:null,i=>i+1); boardDot(c,G,SHEETS.grid.grid,lastDot);},
+  overlay(c,toImg,lw){const g=SHEETS.grid.grid; ovGrid(c,toImg,g,lw); if(this.target>=0) ovFill(c,toImg,g,this.target,"rgba(255,176,0,.45)");}
+};
+
+/* --- Memory (grid sheet) --- */
+const Memory={id:"memory",name:"Memory",em:"🧠",sheet:"grid",
+  desc:"Watch the squares light up, then shoot them in the same order. One more each round.",
+  seq:[],idx:0,lit:-1,running:false,timer:0,
+  enter(){this.stop(); this.running=false; this.lit=-1; ui.msg("Press Start to watch the pattern"); sheetNote(); ui.clear(); this.stats();},
+  label(){return this.running?"Stop":"Start";},
+  stop(){clearTimeout(this.timer); this.lit=-1;},
+  main(){
+    if(this.running){this.stop(); this.running=false; idle(); ui.msg("Stopped"); paint(); return;}
+    this.running=true; this.seq=[]; lastDot=null; ui.clear(); this.round();
+  },
+  round(){this.seq.push(rand(9)); this.idx=0; ui.big("Round "+this.seq.length); ui.sub(""); this.stats(); ui.msg("Watch…",AMBER); hold(); this.play(0);},
+  play(k){
+    if(k>=this.seq.length){this.lit=-1; paint(); return this.yourTurn();}
+    this.timer=setTimeout(()=>{this.lit=this.seq[k]; note(this.lit); paint();
+      this.timer=setTimeout(()=>{this.lit=-1; paint(); this.play(k+1);},550);},k?250:900);
+  },
+  yourTurn(){ui.msg("Your turn: shot "+(this.idx+1)+" of "+this.seq.length); ask({timed:false}); refresh();},
+  shot(p){
+    const c=cellOf(SHEETS.grid.grid,p);
+    if(c<0){buzz(); ui.msg("Missed the grid. Try that one again.",RED); this.timer=setTimeout(()=>this.yourTurn(),1200); hold(); return;}
+    this.lit=c; paint(); this.timer=setTimeout(()=>{this.lit=-1; paint();},400);
+    if(c!==this.seq[this.idx]){
+      sad(); const score=this.seq.length-1; this.running=false; idle();
+      ui.msg("Wrong square. You reached round "+score+".",RED); ui.sub("Game over",RED);
+      if(score>ST.simon){ST.simon=score; saveStats(); ui.sub("New best!",GREEN);} this.stats(); return;
+    }
+    note(c); this.idx++;
+    if(this.idx>=this.seq.length){ding(); ui.msg("Round complete!",GREEN); hold(); this.timer=setTimeout(()=>this.round(),1500); return;}
+    this.yourTurn();
+  },
+  stats(){ui.info("Best round: "+ST.simon);},
+  resume(){if(this.running){this.stats(); this.yourTurn();} else this.enter();},
+  cancel(why){ui.msg(why,RED); this.yourTurn();},
+  testText:gridTest,
+  draw(c,w,h){const G=fit(w,h,3); drawGridBoard(c,G,i=>i===this.lit?BLUE:null,i=>i+1); boardDot(c,G,SHEETS.grid.grid,state==="test"?lastDot:null);},
+  overlay(c,toImg,lw){const g=SHEETS.grid.grid; ovGrid(c,toImg,g,lw); if(this.lit>=0) ovFill(c,toImg,g,this.lit,"rgba(78,161,255,.5)");}
+};
+
+const MODES=[Draw,Call,TTT,Ship,Speed,Memory];
+let mode=MODES.find(m=>m.id===SET.mode)||Draw;
+
+/* ---- buttons and screens ---- */
+function refresh(){
+  const cam=!!video.srcObject;
+  $("mainBtn").textContent=cam?mode.label():"Turn on camera";
+  $("mainBtn").className=cam&&mode.label()==="Stop"?"stop":"";
+  $("altBtn").disabled=!cam;
+  $("altBtn").textContent=state==="test"?"Stop test":"Test laser";
+  $("readout").hidden=!!mode.noReadout;
+  $("modeName").firstChild.textContent=mode.name+" ";
+  pill(); paint();
+}
+function setMode(m){
+  if(mode.stop) mode.stop();
+  idle(); flash(""); lastDot=null;
+  if(m.sheet!==mode.sheet){lock=null; quads=[];}
+  mode=m; SET.mode=m.id; saveSet();
+  $("splashSheet").textContent="Mode: "+m.name+" · uses the "+SHEETS[m.sheet].name;
+  ui.clear(); ui.msg(""); ui.note("");
+  if(video.srcObject) mode.enter(); else {ui.msg("Turn on the camera to begin"); sheetNote();}
+  renderModes(); refresh();
+}
+$("mainBtn").onclick=()=>{
+  if(!video.srcObject){startCamera(); return;}
+  if(audio) audio.resume();
+  if(state==="test"){state="aim"; testSave=null; lastDot=null;}
+  mode.main(); refresh();
+};
+$("altBtn").onclick=()=>{if(audio) audio.resume(); toggleTest();};
+$("modeName").onclick=()=>tab("modes");
+function tab(name){
+  for(const s of ["play","modes","stats","settings"]) $(s).hidden=s!==name;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
+  if(name==="stats") renderStats();
+  if(name==="play") requestAnimationFrame(paint);
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+function renderModes(){
+  const L=$("modeList"); L.innerHTML="";
+  for(const m of MODES){
+    const b=document.createElement("button"); b.className="card"+(m===mode?" on":"");
+    const em=document.createElement("div"); em.className="em"; em.textContent=m.em;
+    const t=document.createElement("div"), nm=document.createElement("b"), d=document.createElement("small"), tg=document.createElement("span");
+    nm.textContent=m.name; d.textContent=m.desc; tg.className="tag"; tg.textContent="Sheet: "+SHEETS[m.sheet].name;
+    t.append(nm,d,tg); b.append(em,t);
+    b.onclick=()=>{setMode(m); tab("play");};
+    L.append(b);
+  }
+}
+function renderStats(){
+  const L=$("statList"); L.innerHTML="";
+  const sec=(title,rows)=>{
+    const h=document.createElement("h3"); h.textContent=title; L.append(h);
+    const g=document.createElement("div"); g.className="group";
+    for(const [k,v] of rows){const it=document.createElement("div"); it.className="item"; const a=document.createElement("span"), b=document.createElement("span"); a.textContent=k; b.className="v"; b.textContent=v; it.append(a,b); g.append(it);}
+    L.append(g);
+  };
+  const d=ST.draw, dh=d.filter(s=>s.pts>0), avg=a=>a.length?fmt(a.reduce((x,y)=>x+y,0)/a.length):"–";
+  sec("🎯 Draw Timer",[["Draws",d.length],["Best time",dh.length?fmt(Math.min(...dh.map(s=>s.t))):"–"],["Average (last 10)",avg(d.slice(0,10).map(s=>s.t))],["Bullseyes",d.filter(s=>s.pts===10).length],
+    ...d.slice(0,8).map((s,i)=>[i?"":"Recent",fmt(s.t)+" · "+(s.pts===10?"bullseye":s.pts?s.pts+" ring":"miss")])]);
+  const c=ST.call, ch=c.filter(s=>s.ok);
+  sec("⚡ Call Shot",[["Shots",c.length],["Hits",ch.length],["Best time",ch.length?fmt(Math.min(...ch.map(s=>s.t))):"–"],["Average hit (last 10)",avg(ch.slice(0,10).map(s=>s.t))]]);
+  sec("⭕ Tic Tac Toe",[["Wins",ST.ttt.w],["Losses",ST.ttt.l],["Draws",ST.ttt.d]]);
+  sec("🚢 Battleship",[["Wins",ST.ship.w],["Losses",ST.ship.l]]);
+  sec("⏱️ Speed Run",[["Best, 5 targets",ST.speed[5]?fmt(ST.speed[5]):"–"],["Best, 10 targets",ST.speed[10]?fmt(ST.speed[10]):"–"],["Best, 20 targets",ST.speed[20]?fmt(ST.speed[20]):"–"]]);
+  sec("🧠 Memory",[["Best round",ST.simon]]);
+}
+let resetArm=0;
+$("resetStats").onclick=()=>{
+  if(now()-resetArm>3000){resetArm=now(); $("resetStats").textContent="Tap again to reset everything"; setTimeout(()=>$("resetStats").textContent="Reset all stats",3000); return;}
+  Object.assign(ST,{draw:[],call:[],ttt:{w:0,l:0,d:0},ship:{w:0,l:0},speed:{},simon:0}); saveStats(); renderStats(); $("resetStats").textContent="Reset all stats";
+};
+
+/* settings */
+function bindRange(id,fmtV){const el=$(id), show=()=>$(id+"V").textContent=fmtV(+el.value); el.value=SET[id]; show(); el.oninput=()=>{SET[id]=+el.value; show(); saveSet();};}
+bindRange("minWait",v=>v+" s"); bindRange("maxWait",v=>v+" s"); bindRange("sens",v=>v+" of 10");
+for(const id of ["beepTurns","speak","overlayOn"]){const el=$(id); el.checked=!!SET[id]; el.onchange=()=>{SET[id]=el.checked; saveSet(); paint();};}
+document.querySelectorAll(".seg").forEach(seg=>{
+  const key=seg.dataset.key, mark=()=>seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",String(SET[key])===b.dataset.v));
+  seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{SET[key]=b.dataset.v; saveSet(); mark(); if(mode===Speed&&!Speed.running) Speed.stats();});
+  mark();
+});
+window.addEventListener("resize",()=>requestAnimationFrame(paint));
+document.addEventListener("gesturestart",e=>e.preventDefault());
+
+setMode(mode);
+window.__dt={get state(){return state;},get lock(){return lock;},get mode(){return mode;},onShotRef(p,ft){ /* test hook */
+  const full=lock.toImg(...p); onShot(full,ft==null?now():ft);}, MODES, SET, ST, setMode, tab};
 </script>
 </body>
 </html>

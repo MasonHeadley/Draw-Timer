@@ -76,6 +76,21 @@ input[type=range]{width:100%;accent-color:var(--go)}
 .foot{color:var(--dim);font-size:13px;text-align:center;margin:18px 0 0}
 .safety{background:#2b2210;color:#ffd27a;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:8px 0}
 .danger{width:100%;background:var(--panel);color:var(--bad)}
+.chip{position:absolute;top:10px;right:10px;height:34px;padding:0 12px;border-radius:99px;background:rgba(15,18,21,.7);font-size:13px;z-index:2}
+#app.setup #view{position:fixed;inset:0;margin:0;border-radius:0;z-index:20}
+#app.setup .chip{display:none}
+#setupUI{position:fixed;inset:0;z-index:21;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px)}
+#setupUI>*{pointer-events:auto}
+.sbox{background:rgba(15,18,21,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;padding:14px}
+.sbox b{font-size:20px}
+#setStatus{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:6px}
+#setStatus i{width:11px;height:11px;border-radius:50%;background:var(--go);flex:none}
+#setStatus.ok{color:var(--ok)} #setStatus.ok i{background:var(--ok)}
+#setHint{color:var(--dim);font-size:14px;margin-bottom:12px}
+#zoomRow{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:600}
+#zoomRow input{flex:1}
+#continueBtn{width:100%;background:var(--panel2);font-size:20px}
+#continueBtn.ready{background:var(--ok);color:#06210f}
 </style>
 </head>
 <body>
@@ -90,6 +105,7 @@ input[type=range]{width:100%;accent-color:var(--go)}
       <video id="video" playsinline muted autoplay></video><canvas id="overlay"></canvas>
       <div id="splash"><b>Camera is off</b><span id="splashSheet"></span><div class="safety">Gun unloaded · live ammo in another room · laser cartridge only</div></div>
       <div id="flash" hidden></div>
+      <button class="chip" id="setupChip" hidden>Camera setup</button>
     </div>
     <div id="panel">
       <div id="msg"></div>
@@ -131,6 +147,7 @@ input[type=range]{width:100%;accent-color:var(--go)}
     <h3>Laser</h3>
     <div class="group">
       <div class="item col"><div class="top"><span>Sensitivity</span><span class="v" id="sensV"></span></div><input type="range" id="sens" min="1" max="10"></div>
+      <div class="item"><span>Aim and zoom the camera</span><button id="setupBtn" style="height:36px;font-size:14px">Open</button></div>
       <div class="item"><span>Draw game on camera view</span><input type="checkbox" class="switch" id="overlayOn"></div>
     </div>
     <h3>Games</h3>
@@ -141,6 +158,15 @@ input[type=range]{width:100%;accent-color:var(--go)}
     <div class="safety" style="margin-top:20px">Gun unloaded · live ammo in another room · laser cartridge only</div>
     <p class="foot">Version 3</p>
   </section>
+
+  <div id="setupUI" hidden>
+    <div class="sbox"><b>Camera setup</b><div id="setStatus"><i></i><span id="setText">Looking for the sheet</span></div></div>
+    <div class="sbox">
+      <div id="setHint"></div>
+      <div id="zoomRow" hidden><span>Zoom</span><input type="range" id="zoom" step="0.1"><span id="zoomV" class="v"></span></div>
+      <button id="continueBtn">Continue</button>
+    </div>
+  </div>
 
   <nav>
     <button data-tab="play" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>Play</button>
@@ -394,14 +420,12 @@ async function openCamera(){
   video.srcObject=stream; await video.play();
   const track=stream.getVideoTracks()[0];
   const caps=track.getCapabilities?track.getCapabilities():{};
-  if(caps.zoom&&!$("zoomItem")){
-    const div=document.createElement("div"); div.className="group"; div.style.marginTop="20px";
-    div.innerHTML='<div class="item col" id="zoomItem"><div class="top"><span>Camera zoom</span><span class="v" id="zoomV"></span></div><input type="range" id="zoom" step="0.1"></div>';
-    $("settings").insertBefore(div,$("settings").querySelector(".safety"));
-  }
+  $("zoomRow").hidden=!caps.zoom;
   if(caps.zoom){
-    const z=$("zoom"); z.min=caps.zoom.min; z.max=Math.min(caps.zoom.max,8); z.value=track.getSettings().zoom||1; $("zoomV").textContent=(+z.value).toFixed(1)+"×";
-    z.oninput=()=>{$("zoomV").textContent=(+z.value).toFixed(1)+"×"; track.applyConstraints({advanced:[{zoom:+z.value}]}); lost("Zoom changed");};
+    const z=$("zoom"); z.min=caps.zoom.min; z.max=Math.min(caps.zoom.max,8); z.value=track.getSettings().zoom||1;
+    if(SET.zoom&&SET.zoom>=+z.min&&SET.zoom<=+z.max){z.value=SET.zoom; track.applyConstraints({advanced:[{zoom:+SET.zoom}]}).catch(()=>{});}
+    $("zoomV").textContent=(+z.value).toFixed(1)+"×";
+    z.oninput=()=>{$("zoomV").textContent=(+z.value).toFixed(1)+"×"; track.applyConstraints({advanced:[{zoom:+z.value}]}); SET.zoom=+z.value; saveSet(); lost("Zoom changed");};
   }
 }
 async function startCamera(){
@@ -411,8 +435,8 @@ async function startCamera(){
     audio.resume();
     await openCamera();
     try{ if(navigator.wakeLock) await navigator.wakeLock.request("screen"); }catch(e){}
-    lastFrame=now(); $("splash").hidden=true; state="aim";
-    mode.enter(); refresh(); next();
+    lastFrame=now(); $("splash").hidden=true; $("setupChip").hidden=false; state="aim";
+    openSetup(true); refresh(); next();
   }catch(e){
     ui.msg(location.protocol==="https:"?"Camera blocked. Allow camera access, then try again.":"Camera needs an https:// link.","var(--bad)");
   }
@@ -571,6 +595,7 @@ function toggleTest(){
 /* ---- pill in the header ---- */
 function pillSet(cls,txt){$("pill").className=cls; $("pillText").textContent=txt;}
 function pill(){
+  setupStatus();
   if(!video.srcObject) return pillSet("","Camera off");
   if(state==="test") return pillSet("hot","Test: fire away");
   if(state==="wait"||state==="live") return pillSet("hot","Watching for shot");
@@ -578,6 +603,32 @@ function pill(){
   if(lock) return pillSet("ok","Locked "+lock.n+"/4");
   pillSet("warn","Looking "+seenN+"/4");
 }
+
+/* ---- full-screen camera setup ---- */
+let setupFirst=false;
+const inSetup=()=>$("app").classList.contains("setup");
+function openSetup(first){
+  if(!video.srcObject) return;
+  setupFirst=setupFirst||!!first; tab("play");
+  $("app").classList.add("setup"); $("setupUI").hidden=false;
+  $("setHint").textContent="Put the phone on the tripod and aim at the "+SHEETS[mode.sheet].name+" (for "+mode.name+"). Get all 4 corner squares boxed in green"+($("zoomRow").hidden?", then move closer so the sheet fills the view.":", then zoom in so the sheet fills most of the view.");
+  setupStatus(); requestAnimationFrame(paint);
+}
+function closeSetup(){
+  $("app").classList.remove("setup"); $("setupUI").hidden=true;
+  if(setupFirst){setupFirst=false; mode.enter();}
+  refresh();
+}
+function setupStatus(){
+  if(!inSetup()) return;
+  $("setStatus").className=lock?"ok":"";
+  $("setText").textContent=lock?"Locked on: "+lock.n+" of 4 corners found":"Found "+seenN+" of 4 corner squares";
+  $("continueBtn").className=lock?"ready":"";
+  $("continueBtn").textContent=lock?"Continue":"Continue anyway";
+}
+$("continueBtn").onclick=()=>{if(audio) audio.resume(); closeSetup();};
+$("setupChip").onclick=()=>openSetup(false);
+$("setupBtn").onclick=()=>{ if(video.srcObject) openSetup(false); else {tab("play"); startCamera();} };
 
 /* ---- drawing on the camera view ---- */
 function drawOverlay(){
@@ -740,8 +791,8 @@ function minimax(b,turn){
   }
   return {s:best,moves};
 }
-const TTT={id:"ttt",name:"Tic Tac Toe",em:"⭕",sheet:"grid",
-  desc:"You are X. Shoot a square to claim it, then the computer plays O.",
+function makeTTT(two){ return {id:two?"ttt2":"ttt",name:two?"Tic Tac Toe 2P":"Tic Tac Toe",em:two?"❌":"⭕",sheet:"grid",
+  desc:two?"Two players take turns. X shoots, then O shoots. Hand the gun over safely.":"You are X. Shoot a square to claim it, then the computer plays O.",
   b:null,over:null,turn:"X",starter:"O",timer:0,lastT:null,
   enter(){if(!this.b) this.newGame(); else this.resume();},
   label(){return "New game";},
@@ -750,24 +801,26 @@ const TTT={id:"ttt",name:"Tic Tac Toe",em:"⭕",sheet:"grid",
   newGame(){
     clearTimeout(this.timer); this.b=Array(9).fill(""); this.over=null; lastDot=null; this.lastT=null;
     this.starter=this.starter==="X"?"O":"X"; this.turn=this.starter; ui.clear(); sheetNote(); this.stats();
-    if(this.turn==="O"){ui.msg("Computer goes first…"); hold(); this.timer=setTimeout(()=>this.aiMove(),900);}
+    if(!two&&this.turn==="O"){ui.msg("Computer goes first…"); hold(); this.timer=setTimeout(()=>this.aiMove(),900);}
     else this.yourTurn();
     paint();
   },
-  resume(){sheetNote(); this.stats(); if(this.over) this.showOver(); else if(this.turn==="X") this.yourTurn(); else {hold(); this.timer=setTimeout(()=>this.aiMove(),600);}},
-  yourTurn(){this.turn="X"; ui.msg(SET.beepTurns?"Your turn: wait for the beep":"Your turn: shoot a square",SET.beepTurns?AMBER:""); ask({timed:SET.beepTurns});},
-  go(){ui.msg("GO! Shoot a square",AMBER); flash("GO");},
+  resume(){sheetNote(); this.stats(); if(this.over) this.showOver(); else if(two||this.turn==="X") this.yourTurn(); else {hold(); this.timer=setTimeout(()=>this.aiMove(),600);}},
+  who(){return two?"Player "+this.turn:"Your turn";},
+  yourTurn(){if(!two) this.turn="X"; ui.msg(this.who()+(SET.beepTurns?": wait for the beep":": shoot a square"),two?(this.turn==="X"?AMBER:BLUE):(SET.beepTurns?AMBER:"")); ask({timed:SET.beepTurns});},
+  go(){ui.msg("GO! "+this.who().replace("Your turn","Shoot a square"),AMBER); flash("GO");},
   shot(p,t){
     const c=cellOf(SHEETS.grid.grid,p);
-    if(t!=null){this.lastT=t; ui.info("Shot time "+fmt(t));}
+    if(t!=null){this.lastT=t;}
     if(c<0){buzz(); ui.msg("Missed the grid. Try again.",RED); return this.retry();}
     if(this.b[c]){buzz(); ui.msg("Square "+(c+1)+" is taken. Try again.",RED); return this.retry();}
-    this.b[c]="X"; bang(); paint();
+    this.b[c]=this.turn; this.turn==="X"?bang():note(5); paint(); this.stats();
     if(this.check()) return;
+    if(two){this.turn=this.turn==="X"?"O":"X"; hold(); this.timer=setTimeout(()=>{this.yourTurn(); refresh();},700); return;}
     this.turn="O"; ui.msg("Computer is thinking…"); hold();
     this.timer=setTimeout(()=>this.aiMove(),900);
   },
-  retry(){paint(); this.timer=setTimeout(()=>{ if(!this.over) this.yourTurn(); },1300); hold();},
+  retry(){paint(); this.timer=setTimeout(()=>{ if(!this.over){this.yourTurn(); refresh();} },1300); hold();},
   aiMove(){
     const free=this.b.map((v,i)=>v?-1:i).filter(i=>i>=0), smart={easy:.3,normal:.75,hard:1}[SET.ai]||.75;
     const m=Math.random()<smart?pick(minimax(this.b,"O").moves):pick(free);
@@ -775,14 +828,19 @@ const TTT={id:"ttt",name:"Tic Tac Toe",em:"⭕",sheet:"grid",
     if(this.check()) return;
     this.yourTurn(); refresh();
   },
+  rec(){if(two){ST.ttt2=ST.ttt2||{x:0,o:0,d:0}; return ST.ttt2;} return ST.ttt;},
   check(){
     const w=tttWinner(this.b); if(!w) return false;
-    this.over=w; idle();
-    if(w.who==="X"){ST.ttt.w++; fanfare();} else if(w.who==="O"){ST.ttt.l++; sad();} else ST.ttt.d++;
+    this.over=w; idle(); const r=this.rec();
+    if(two){ if(w.who==="draw") r.d++; else {r[w.who.toLowerCase()]++; fanfare();} }
+    else if(w.who==="X"){r.w++; fanfare();} else if(w.who==="O"){r.l++; sad();} else r.d++;
     saveStats(); this.showOver(); paint(); refresh(); return true;
   },
-  showOver(){const w=this.over; ui.msg(w.who==="X"?"You win! 🎉":w.who==="O"?"Computer wins":"It's a draw",w.who==="X"?GREEN:w.who==="O"?RED:""); this.stats(); ui.sub(w.who==="X"?"Win":w.who==="O"?"Loss":"Draw"); },
-  stats(){ui.big(ST.ttt.w+"–"+ST.ttt.l); ui.info("Wins–losses · "+ST.ttt.d+" draws"+(this.lastT!=null?" · last shot "+fmt(this.lastT):""));},
+  showOver(){const w=this.over; this.stats();
+    if(two){ui.msg(w.who==="draw"?"It's a draw":"Player "+w.who+" wins! 🎉",w.who==="X"?AMBER:w.who==="O"?BLUE:""); ui.sub(w.who==="draw"?"Draw":w.who+" wins"); return;}
+    ui.msg(w.who==="X"?"You win! 🎉":w.who==="O"?"Computer wins":"It's a draw",w.who==="X"?GREEN:w.who==="O"?RED:""); ui.sub(w.who==="X"?"Win":w.who==="O"?"Loss":"Draw");},
+  stats(){const r=this.rec(), lt=this.lastT!=null?" · last shot "+fmt(this.lastT):"";
+    if(two){ui.big(r.x+"–"+r.o); ui.info("X wins–O wins · "+r.d+" draws"+lt);} else {ui.big(r.w+"–"+r.l); ui.info("Wins–losses · "+r.d+" draws"+lt);}},
   timeout(){ui.msg("No shot seen. Go again.",RED); this.retry();},
   falseStart(){ui.msg("False start! Wait for the beep.",RED); this.retry();},
   cancel(why){ui.msg(why,RED); this.retry();},
@@ -794,7 +852,8 @@ const TTT={id:"ttt",name:"Tic Tac Toe",em:"⭕",sheet:"grid",
     boardDot(c,G,SHEETS.grid.grid,lastDot);
   },
   overlay(c,toImg,lw){const g=SHEETS.grid.grid; ovGrid(c,toImg,g,lw); if(this.b) this.b.forEach((v,i)=>v&&ovMark(c,toImg,g,i,v,v==="X"?AMBER:BLUE,lw));}
-};
+};}
+const TTT=makeTTT(false), TTT2=makeTTT(true);
 
 /* --- Battleship (battleship sheet) --- */
 const FLEET=[["Cruiser",3],["Submarine",3],["Destroyer",2],["Patrol boat",2]];
@@ -980,7 +1039,7 @@ const Memory={id:"memory",name:"Memory",em:"🧠",sheet:"grid",
   overlay(c,toImg,lw){const g=SHEETS.grid.grid; ovGrid(c,toImg,g,lw); if(this.lit>=0) ovFill(c,toImg,g,this.lit,"rgba(78,161,255,.5)");}
 };
 
-const MODES=[Draw,Call,TTT,Ship,Speed,Memory];
+const MODES=[Draw,Call,TTT,TTT2,Ship,Speed,Memory];
 let mode=MODES.find(m=>m.id===SET.mode)||Draw;
 
 /* ---- buttons and screens ---- */
@@ -997,11 +1056,12 @@ function refresh(){
 function setMode(m){
   if(mode.stop) mode.stop();
   idle(); flash(""); lastDot=null;
-  if(m.sheet!==mode.sheet){lock=null; quads=[];}
+  const sheetChanged=m.sheet!==mode.sheet;
+  if(sheetChanged){lock=null; quads=[];}
   mode=m; SET.mode=m.id; saveSet();
   $("splashSheet").textContent="Mode: "+m.name+" · uses the "+SHEETS[m.sheet].name;
   ui.clear(); ui.msg(""); ui.note("");
-  if(video.srcObject) mode.enter(); else {ui.msg("Turn on the camera to begin"); sheetNote();}
+  if(video.srcObject){ if(sheetChanged) openSetup(true); else mode.enter(); } else {ui.msg("Turn on the camera to begin"); sheetNote();}
   renderModes(); refresh();
 }
 $("mainBtn").onclick=()=>{
@@ -1046,6 +1106,7 @@ function renderStats(){
   const c=ST.call, ch=c.filter(s=>s.ok);
   sec("⚡ Call Shot",[["Shots",c.length],["Hits",ch.length],["Best time",ch.length?fmt(Math.min(...ch.map(s=>s.t))):"–"],["Average hit (last 10)",avg(ch.slice(0,10).map(s=>s.t))]]);
   sec("⭕ Tic Tac Toe",[["Wins",ST.ttt.w],["Losses",ST.ttt.l],["Draws",ST.ttt.d]]);
+  const t2=ST.ttt2||{x:0,o:0,d:0}; sec("❌ Tic Tac Toe 2P",[["X wins",t2.x],["O wins",t2.o],["Draws",t2.d]]);
   sec("🚢 Battleship",[["Wins",ST.ship.w],["Losses",ST.ship.l]]);
   sec("⏱️ Speed Run",[["Best, 5 targets",ST.speed[5]?fmt(ST.speed[5]):"–"],["Best, 10 targets",ST.speed[10]?fmt(ST.speed[10]):"–"],["Best, 20 targets",ST.speed[20]?fmt(ST.speed[20]):"–"]]);
   sec("🧠 Memory",[["Best round",ST.simon]]);
@@ -1053,7 +1114,7 @@ function renderStats(){
 let resetArm=0;
 $("resetStats").onclick=()=>{
   if(now()-resetArm>3000){resetArm=now(); $("resetStats").textContent="Tap again to reset everything"; setTimeout(()=>$("resetStats").textContent="Reset all stats",3000); return;}
-  Object.assign(ST,{draw:[],call:[],ttt:{w:0,l:0,d:0},ship:{w:0,l:0},speed:{},simon:0}); saveStats(); renderStats(); $("resetStats").textContent="Reset all stats";
+  Object.assign(ST,{draw:[],call:[],ttt:{w:0,l:0,d:0},ttt2:{x:0,o:0,d:0},ship:{w:0,l:0},speed:{},simon:0}); saveStats(); renderStats(); $("resetStats").textContent="Reset all stats";
 };
 
 /* settings */
@@ -1069,7 +1130,7 @@ window.addEventListener("resize",()=>requestAnimationFrame(paint));
 document.addEventListener("gesturestart",e=>e.preventDefault());
 
 setMode(mode);
-window.__dt={get state(){return state;},get lock(){return lock;},get mode(){return mode;},onShotRef(p,ft){ /* test hook */
+window.__dt={openSetup,closeSetup,get state(){return state;},get lock(){return lock;},get mode(){return mode;},onShotRef(p,ft){ /* test hook */
   const full=lock.toImg(...p); onShot(full,ft==null?now():ft);}, MODES, SET, ST, setMode, tab};
 </script>
 </body>
